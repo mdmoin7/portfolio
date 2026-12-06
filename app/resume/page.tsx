@@ -12,7 +12,6 @@ import { CinematicAudioControl } from "@/components/audio/CinematicAudio";
 import { CommandPalette } from "@/components/reimagine/CommandPalette";
 import { Terminal } from "@/components/reimagine/Terminal";
 import { CustomCursor } from "@/components/reimagine/CustomCursor";
-import { useTypewriterCycle } from "@/components/reimagine/useTypewriter";
 
 /* Single point of contact — the same address the footer, palette and console
    use, so the page ships no placeholder channels. */
@@ -24,14 +23,6 @@ const CONTACT = {
   github: "https://github.com/mdmoin7",
   cvPdf: "/assets/resume.pdf",
 };
-
-/* Module-level so the typewriter's dep identity is stable across the
-   every-second clock re-render. Same three practices as the home page. */
-const ROLE_PHRASES = [
-  "SOFTWARE SYSTEMS & ARCHITECTURE",
-  "ENGINEERING TEAM ADVISORY",
-  "CORPORATE TECHNOLOGY TRAINING",
-] as const;
 
 /* -------------------------------------------------------------------------- */
 /* Content. Edit freely — nothing here is derived from anything but what's     */
@@ -294,7 +285,6 @@ export default function MoinResume() {
   };
 
   /* Hero role line cycles through the three practices. */
-  const roleCycle = useTypewriterCycle(ROLE_PHRASES, { enabled: !reduce });
   const activeCase = projects.find((item) => item.id === caseId) ?? projects[0];
   const heroBase = 0.05;
 
@@ -386,22 +376,41 @@ export default function MoinResume() {
           <div className="mo-hero-inner">
             <div>
               <motion.p className="mo-slug" {...enter(reduce, heroBase)}>
-                Curriculum vitae · Mohammad Moin
+                Opening statement · Act 01
               </motion.p>
               <motion.h1 className="mo-h1" {...enter(reduce, heroBase + 0.08)}>
                 Mohammad Moin.
               </motion.h1>
-              <motion.p className="mo-hero-role" {...enter(reduce, heroBase + 0.16)}>
-                <span className="mo-type">{reduce ? ROLE_PHRASES[0] : roleCycle}</span>
-                {reduce ? null : <span className="mo-caret" aria-hidden="true" />}
+              <motion.p className="cv-brief" {...enter(reduce, heroBase + 0.16)}>
+                I build
+                <br />
+                the system.
+                <em>
+                  Then I leave a team
+                  <br />
+                  that can run it.
+                </em>
               </motion.p>
-              <motion.p className="mo-hero-lede" {...enter(reduce, heroBase + 0.24)}>
-                Independent software engineering consultant and corporate
-                technology trainer in Bengaluru. I partner with organizations
-                on frontend architecture, full-stack delivery, and enterprise
-                upskilling — from architecture reviews to production rollouts
-                and cohort-based training.
-              </motion.p>
+              <motion.ol className="cv-brief-index" {...enter(reduce, heroBase + 0.24)}>
+                <li>
+                  <span>01</span>
+                  <p>
+                    <b>The build.</b> Fourteen years shipping Angular, React, and Node in production.
+                  </p>
+                </li>
+                <li>
+                  <span>02</span>
+                  <p>
+                    <b>The room after.</b> 15k engineers trained across IBM, Amazon, Walmart, SAP, and Dell.
+                  </p>
+                </li>
+                <li>
+                  <span>03</span>
+                  <p>
+                    <b>The point.</b> Capability that stays when the engagement ends.
+                  </p>
+                </li>
+              </motion.ol>
               <motion.div className="mo-actions" {...enter(reduce, heroBase + 0.32)}>
                 <a className="mo-btn mo-btn--solid" href={CONTACT.cvPdf}>
                   Download the CV <Arrow />
@@ -424,12 +433,12 @@ export default function MoinResume() {
                   height={680}
                 />
                 <figcaption>
-                  <span>Bengaluru</span>
-                  <i>Build · Teach</i>
+                  <span>Subject · Bengaluru</span>
+                  <i>File open</i>
                 </figcaption>
               </figure>
               <p className="cv-intro-line">
-                I build software, <em>then I teach it.</em>
+                Two practices. <em>One standard:</em> what ships, and who can keep shipping it.
               </p>
             </motion.aside>
           </div>

@@ -11,6 +11,7 @@ import {
 import { CinematicAudioControl } from "@/components/audio/CinematicAudio";
 import { clientProjects } from "@/lib/projects";
 import { CommandPalette } from "@/components/reimagine/CommandPalette";
+import { MoinBuddy } from "@/components/reimagine/MoinBuddy";
 import { Terminal } from "@/components/reimagine/Terminal";
 import { CustomCursor } from "@/components/reimagine/CustomCursor";
 import { useTypewriterCycle } from "@/components/reimagine/useTypewriter";
@@ -1103,6 +1104,7 @@ export function ReimagineHome() {
         </div>
       </section>
       <CinematicAudioControl />
+      <MoinBuddy />
       <CustomCursor />
       <CommandPalette acts={ACTS} onNavigate={goTo} />
       <Terminal acts={ACTS} onNavigate={goTo} />

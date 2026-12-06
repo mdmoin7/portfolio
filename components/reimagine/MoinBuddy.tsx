@@ -84,6 +84,15 @@ export function MoinBuddy() {
   }, [pointerX, pointerY]);
 
   useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
     if (open) {
       /* State flips land through the rAF channel — the effect must not
          cascade renders synchronously (react-hooks/set-state-in-effect). */
@@ -277,9 +286,18 @@ export function MoinBuddy() {
       {typeof document !== "undefined" && createPortal(
         <AnimatePresence>
           {open && (
-            <div className="moin-buddy-portal" aria-label="Ask Moin">
+            <div className="moin-buddy-portal">
+              <button
+                type="button"
+                className="ask-moin-scrim"
+                aria-label="Close Ask Moin"
+                onClick={() => setOpen(false)}
+              />
           <motion.section
             className="ask-moin-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ask-moin-title"
             initial={{ opacity: 0, y: 18, scale: 0.96, transformOrigin: "bottom right" }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
@@ -317,7 +335,7 @@ export function MoinBuddy() {
                   </div>
                   <div className="ask-moin-intro-copy">
                     <span className="ask-moin-kicker mono">COMMS // ASK MOIN</span>
-                    <h3>Curious about the mission?</h3>
+                    <h3 id="ask-moin-title">Curious about the mission?</h3>
                     <p>
                       Ask me anything about Mohammad&apos;s experience,
                       engineering, consulting, training, or projects.
