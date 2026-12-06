@@ -4,25 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   motion,
-  useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
-  useTransform,
 } from "framer-motion";
 import { CinematicAudioControl } from "@/components/audio/CinematicAudio";
-import { CinematicFooter } from "@/components/ui/motion-footer";
-import { MoinBuddy } from "@/components/reimagine/MoinBuddy";
-import { MoinToon } from "@/components/reimagine/MoinToon";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { CommandPalette } from "@/components/reimagine/CommandPalette";
 import { Terminal } from "@/components/reimagine/Terminal";
 import { CustomCursor } from "@/components/reimagine/CustomCursor";
-import { WormholeTransit } from "@/components/reimagine/WormholeTransit";
-import {
-  useScramble,
-  useTypewriterCycle,
-} from "@/components/reimagine/useTypewriter";
+import { useTypewriterCycle } from "@/components/reimagine/useTypewriter";
 
 /* Single point of contact — the same address the footer, palette and console
    use, so the page ships no placeholder channels. */
@@ -30,8 +20,8 @@ const EMAIL = "mohammadmoin.tech@gmail.com";
 
 const CONTACT = {
   email: EMAIL,
-  linkedin: "https://linkedin.com/in/mdmoin7", // TODO: confirm handle
-  github: "https://github.com/mdmoin7", // TODO: confirm handle
+  linkedin: "https://www.linkedin.com/in/mohammadmoin/",
+  github: "https://github.com/mdmoin7",
   cvPdf: "/assets/resume.pdf",
 };
 
@@ -99,28 +89,41 @@ const curriculum = [
 
 const projects = [
   {
+    id: "aquatrack",
+    no: "01",
     name: "AquaTrack",
-    role: "Product & engineering",
-    body: "Water consumption and cost-recovery billing platform for apartment societies — tanker tracking, resident billing, and analytics.",
-    stack: ["React", "TypeScript", "Vite", "Tailwind", "Firebase"],
+    tag: "Product & engineering",
+    problem:
+      "Apartment societies tracked tanker deliveries, resident billing, and exceptions in separate tools.",
+    system: "Readings → billing → analytics",
+    outcome:
+      "A water consumption and cost-recovery platform the society can operate day to day.",
+    stack: "React · TypeScript · Vite · Tailwind · Firebase",
   },
   {
+    id: "email",
+    no: "02",
     name: "Email Automation API",
-    role: "Backend build",
-    body: "API for sending routine business emails — proposals, TOCs — blending fixed templates with AI-generated sections over SMTP.",
-    stack: ["Node.js", "Supabase", "Nodemailer"],
+    tag: "Backend build",
+    problem:
+      "Routine proposals and tables of contents were assembled by hand for every send.",
+    system: "Templates → AI sections → SMTP",
+    outcome:
+      "An API that sends routine business email from fixed templates plus generated sections.",
+    stack: "Node.js · Supabase · Nodemailer",
   },
   {
+    id: "portfolio",
+    no: "03",
     name: "Portfolio",
-    role: "Design & build",
-    body: "Personal site built on a dual-pillar architecture separating engineering work from training work, with performance and SEO passes.",
-    stack: ["React", "Next.js"],
+    tag: "Design & build",
+    problem:
+      "Consulting and training were presented as one undifferentiated page.",
+    system: "Engineering work → training work → proof",
+    outcome:
+      "A personal site that separates the two practices, with performance and SEO passes.",
+    stack: "React · Next.js",
   },
-] as const;
-
-const education = [
-  // TODO: confirm degree / institution / years
-  { year: "—", title: "Add degree, institution, and year" },
 ] as const;
 
 /* Section spy drives the rail dots, the status-bar act crumb, and the toon's
@@ -169,8 +172,8 @@ const ACTS = [
 /* -------------------------------------------------------------------------- */
 function enter(reduce: boolean | null, delay: number) {
   return {
-    initial: reduce ? false : { opacity: 0, y: 28, filter: "blur(10px)" },
-    animate: reduce ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" },
+    initial: reduce ? false : { opacity: 0, y: 16 },
+    animate: reduce ? undefined : { opacity: 1, y: 0 },
     transition: {
       duration: 0.9,
       delay,
@@ -217,22 +220,12 @@ export default function MoinResume() {
   const [active, setActive] = useState<string>("title");
   const [pct, setPct] = useState(0);
   const [clock, setClock] = useState("--:--:--");
-  const [today, setToday] = useState("");
 
   /* Live clock in the status bar. */
   useEffect(() => {
     const tick = () => {
       const d = new Date();
       setClock(d.toLocaleTimeString("en-GB", { hour12: false }));
-      setToday(
-        d
-          .toLocaleDateString("en-GB", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-          })
-          .toUpperCase(),
-      );
     };
     tick();
     const id = globalThis.setInterval(tick, 1000);
@@ -261,81 +254,11 @@ export default function MoinResume() {
     setPct(Math.round(v * 100));
   });
 
-  /* --- ktzm-style opening: pin the name, grow the portrait inside it ------
-     All values are read from the hero's own progress (0 → 1 across the hero
-     block), not page progress, so the choreography is independent of how
-     tall the rest of the page is. Drives transforms directly — no re-render.
-     With reduced motion every range collapses to a static composition. */
-  /* Framer's scroll acceleration attaches a native WAAPI ViewTimeline for
-     target-based progress — but the nearest scroll container of the hero is
-     the .reimagine wrapper (overflow: hidden), which never scrolls, and the
-     "contain" named range it maps to is degenerate for a 300vh subject. The
-     result is a frozen mid-transition animation overriding inline styles.
-     Mirror the (correctly tracked) JS progress into a plain MotionValue:
-     plain values have no accelerate config, so every derived transform below
-     renders through the regular per-frame path. */
-  const { scrollYProgress: heroProgressRaw } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end end"],
-  });
-  const heroProgress = useMotionValue(0);
-  useMotionValueEvent(heroProgressRaw, "change", (v) =>
-    heroProgress.set(v),
+  const [caseId, setCaseId] = useState<(typeof projects)[number]["id"]>(
+    projects[0].id,
   );
 
-  const nameScale = useTransform(
-    heroProgress,
-    [0, 0.62],
-    reduce ? [1, 1] : [1, 8.5],
-  );
-  /* y owns the -50% that centers the name on the 50% line (CSS top alone
-     would leave it hanging below); the drift is the ktzm push-up. */
-  const nameY = useTransform(
-    heroProgress,
-    [0, 0.62],
-    reduce ? ["-50%", "-50%"] : ["-50%", "-56%"],
-  );
-  /* Name holds, then dissolves as the portrait takes over the frame. */
-  const nameOpacity = useTransform(
-    heroProgress,
-    [0.5, 0.7],
-    reduce ? [1, 1] : [1, 0],
-  );
-  /* The masked portrait bleeds to a full-frame photo, then dims for the copy. */
-  const photoOpacity = useTransform(
-    heroProgress,
-    [0.34, 0.6, 0.92],
-    reduce ? [0, 0, 0] : [0, 1, 0.34],
-  );
-  /* Slow push-in on the photo while it owns the frame. */
-  const photoScale = useTransform(
-    heroProgress,
-    [0.34, 1],
-    reduce ? [1, 1] : [1.12, 1],
-  );
-  const ctaOpacity = useTransform(
-    heroProgress,
-    [0, 0.16],
-    reduce ? [1, 1] : [1, 0],
-  );
-  const statementOpacity = useTransform(
-    heroProgress,
-    [0.62, 0.8, 0.97],
-    reduce ? [0, 0, 0] : [0, 1, 1],
-  );
-  const statementY = useTransform(
-    heroProgress,
-    [0.62, 0.8],
-    reduce ? ["0%", "0%"] : ["26px", "0%"],
-  );
-  /* The faded UI must not keep intercepting clicks (opacity ≠ inert). */
-  const uiPointer = useTransform(
-    heroProgress,
-    [0.15, 0.16],
-    reduce ? ["auto", "auto"] : ["auto", "none"],
-  );
-
-  /* Cursor light feeding the hero CSS layer without React re-renders. */
+  /* Live clock in the status bar. */
   useEffect(() => {
     const el = heroRef.current;
     if (!el || reduce) return;
@@ -372,14 +295,8 @@ export default function MoinResume() {
 
   /* Hero role line cycles through the three practices. */
   const roleCycle = useTypewriterCycle(ROLE_PHRASES, { enabled: !reduce });
-
-  /* Status-bar crumb settles in with a terminal-style scramble. */
-  const crumbScramble = useScramble(
-    `ACT ${activeMeta.no} / ${activeMeta.label}`,
-    !reduce,
-  );
-
-  const heroBase = reduce ? 0 : 0.1;
+  const activeCase = projects.find((item) => item.id === caseId) ?? projects[0];
+  const heroBase = 0.05;
 
   return (
     <div className="reimagine mo resume-page">
@@ -391,8 +308,8 @@ export default function MoinResume() {
           MOIN<i>.OS</i>
           <small>v3.0</small>
         </Link>
-        <p className="mo-crumb" aria-live="polite">
-          {crumbScramble}
+        <p className="mo-crumb">
+          ACT {activeMeta.no} / {activeMeta.label}
         </p>
         <div className="mo-status-right">
           <button
@@ -465,106 +382,66 @@ export default function MoinResume() {
         {/* ================================================================ */}
         {/* ACT 01 — title card                                              */}
         {/* ================================================================ */}
-        <section className="cv-hero" id="title" ref={heroRef}>
-          {/* Sticky viewport. The name stays pinned while you scroll; the
-              portrait masked inside it grows until it takes over the frame,
-              then hands off to a statement line — the ktzm-style opening. */}
-          <div className="cv-hero-sticky">
-            <div className="cv-hero-grid" aria-hidden="true" />
-
-            {/* Full-frame portrait layer — takes over from the masked name. */}
-            <motion.span
-              className="cv-name-photo"
-              style={{ opacity: photoOpacity, scale: photoScale }}
-              aria-hidden="true"
-            />
-
-            {/* Giant name with the portrait clipped inside the letterforms. */}
-            <motion.h1
-              className="cv-name"
-              aria-hidden="true"
-              style={{ scale: nameScale, y: nameY, opacity: nameOpacity }}
-            >
-              MOIN
-            </motion.h1>
-
-            {/* Statement that takes over once the portrait fills the frame. */}
-            <motion.p
-              className="cv-statement"
-              style={{ opacity: statementOpacity, y: statementY }}
-            >
-              I build software,
-              <em>then I teach it.</em>
-            </motion.p>
-
-            <motion.div
-              className="cv-hero-ui"
-              style={{ opacity: ctaOpacity, pointerEvents: uiPointer }}
-            >
-              <motion.p className="cv-slug" {...enter(reduce, heroBase)}>
-                <i>CURRICULUM VITAE:</i> MOHAMMAD MOIN · ACT 01
+        <section className="mo-hero" id="title" ref={heroRef}>
+          <div className="mo-hero-inner">
+            <div>
+              <motion.p className="mo-slug" {...enter(reduce, heroBase)}>
+                Curriculum vitae · Mohammad Moin
               </motion.p>
-
-              <h1 className="cv-sr">Mohammad Moin — resume</h1>
-
-              <div className="cv-hero-copy">
-                <motion.p
-                  className="cv-tagline"
-                  {...enter(reduce, heroBase + 0.3)}
-                >
-                  Full stack engineer and corporate technology trainer in
-                  Bengaluru.
-                  <br />&amp; <span className="cv-type">{roleCycle}</span>
-                  <span className="mo-caret" aria-hidden="true" />
-                </motion.p>
-
-                <motion.div
-                  className="cv-actions"
-                  {...enter(reduce, heroBase + 0.5)}
-                >
-                  <a
-                    className="cv-dl"
-                    href={CONTACT.cvPdf}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Download the CV <span aria-hidden="true">↓</span>
-                  </a>
-                </motion.div>
-              </div>
-
-              <motion.div
-                className="cv-hero-foot"
-                {...enter(reduce, heroBase + 0.7)}
-              >
-                <a className="cv-foot-mail" href={`mailto:${CONTACT.email}`}>
-                  {CONTACT.email}
+              <motion.h1 className="mo-h1" {...enter(reduce, heroBase + 0.08)}>
+                Mohammad Moin.
+              </motion.h1>
+              <motion.p className="mo-hero-role" {...enter(reduce, heroBase + 0.16)}>
+                <span className="mo-type">{reduce ? ROLE_PHRASES[0] : roleCycle}</span>
+                {reduce ? null : <span className="mo-caret" aria-hidden="true" />}
+              </motion.p>
+              <motion.p className="mo-hero-lede" {...enter(reduce, heroBase + 0.24)}>
+                Independent software engineering consultant and corporate
+                technology trainer in Bengaluru. I partner with organizations
+                on frontend architecture, full-stack delivery, and enterprise
+                upskilling — from architecture reviews to production rollouts
+                and cohort-based training.
+              </motion.p>
+              <motion.div className="mo-actions" {...enter(reduce, heroBase + 0.32)}>
+                <a className="mo-btn mo-btn--solid" href={CONTACT.cvPdf}>
+                  Download the CV <Arrow />
                 </a>
-                <span className="cv-scrollcue">
-                  Read the full record <span aria-hidden="true">↘</span>
-                </span>
-                <span className="cv-foot-log">
-                  SESSION LOG · {today || "—"}
-                </span>
+                <Link className="mo-btn mo-btn--ghost" href="/#work">
+                  See the work <Arrow />
+                </Link>
               </motion.div>
-            </motion.div>
+            </div>
+            <motion.aside
+              className="mo-portrait cv-intro"
+              aria-label="Introduction"
+              {...enter(reduce, heroBase + 0.2)}
+            >
+              <figure className="mo-frame">
+                <img
+                  src="/assets/profile.webp"
+                  alt="Mohammad Moin, software engineering consultant and corporate trainer"
+                  width={680}
+                  height={680}
+                />
+                <figcaption>
+                  <span>Bengaluru</span>
+                  <i>Build · Teach</i>
+                </figcaption>
+              </figure>
+              <p className="cv-intro-line">
+                I build software, <em>then I teach it.</em>
+              </p>
+            </motion.aside>
           </div>
         </section>
 
-        {/* Marquee band */}
-        <div className="mo-band" aria-hidden="true">
-          <div className="mo-band-track">
-            <span>
-              BUILD PEOPLE <b>★</b> SOLVE PROBLEMS <b>★</b> INNOVATE{" "}
-              <b>★</b> CONSULT <b>★</b> TRAIN <b>★</b> SHIP{" "}
-              <b>★</b>
-            </span>
-            <span>
-              BUILD PEOPLE <b>★</b> SOLVE PROBLEMS <b>★</b> INNOVATE{" "}
-              <b>★</b> CONSULT <b>★</b> TRAIN <b>★</b> SHIP{" "}
-              <b>★</b>
-            </span>
-          </div>
+        <div className="mo-band">
+          <p className="mo-clients">
+            <span>Engineers trained at</span>
+            {["IBM", "Amazon", "Walmart", "SAP", "Dell"].map((name) => (
+              <b key={name}>{name}</b>
+            ))}
+          </p>
         </div>
 
         {/* ================================================================ */}
@@ -589,14 +466,14 @@ export default function MoinResume() {
               </div>
             </Reveal>
 
-            <Reveal className="cv-timeline" delay={0.08}>
-              {record.map((r) => (
-                <article className="cv-entry" key={r.role}>
-                  <span className="cv-entry-year" aria-hidden="true">
-                    {r.span}
+            <Reveal className="cv-roles" delay={0.08}>
+              {record.map((r, index) => (
+                <article className="cv-role" key={r.role}>
+                  <span className="cv-role-no">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="cv-entry-body">
-                    <span className="resume-meta-line">
+                  <div>
+                    <span className="cv-role-meta">
                       {r.year} · {r.org}
                     </span>
                     <strong>{r.role}</strong>
@@ -635,38 +512,32 @@ export default function MoinResume() {
               </div>
             </Reveal>
 
-            <Reveal className="mo-log-rows" delay={0.08}>
-              {curriculum.map((c, i) => (
-                <div className="mo-log-row" key={c.group}>
-                  <span className="mo-log-idx">
-                    [ {String(i + 1).padStart(2, "0")} ]
-                  </span>
-                  <div>
-                    <strong>{c.group}</strong>
-                    <p>{c.items.join(" · ")}</p>
-                  </div>
-                </div>
-              ))}
-            </Reveal>
-
-            <Reveal delay={0.14}>
-              <p className="mo-record">
-                <span>
-                  <b>15K+</b> ENGINEERS TRAINED
-                </span>
-                <span>
-                  <b>350+</b> SESSIONS DELIVERED
-                </span>
-                <span>
-                  <b>14+</b> YEARS IN PRODUCTION
-                </span>
-              </p>
-              <a
-                className="mo-btn mo-btn--solid"
-                href={`mailto:${EMAIL}?subject=Training%20engagement`}
-              >
-                Discuss a Training Program <Arrow />
-              </a>
+            <Reveal className="mo-lattice mo-lattice--academy" delay={0.08}>
+              <article className="mo-lattice-thesis">
+                <p>The measure</p>
+                <blockquote>
+                  Good training is the engineer who ships confidently in the
+                  new stack.
+                </blockquote>
+              </article>
+              <article className="mo-lattice-metric mo-lattice-metric--gold">
+                <strong>15k+</strong>
+                <span>Engineers trained</span>
+              </article>
+              <article className="mo-lattice-metric mo-lattice-metric--blue">
+                <strong>350+</strong>
+                <span>Sessions delivered</span>
+              </article>
+              <article className="mo-lattice-list">
+                <p>Curricula</p>
+                <ul>
+                  {curriculum.map((group) => (
+                    <li key={group.group}>
+                      <b>{group.group}.</b> {group.items.join(" · ")}
+                    </li>
+                  ))}
+                </ul>
+              </article>
             </Reveal>
           </div>
         </section>
@@ -692,28 +563,42 @@ export default function MoinResume() {
               </div>
             </Reveal>
 
-            <Reveal className="mo-cases" delay={0.1}>
-              {projects.map((p, i) => (
-                <SpotlightCard
-                  className={`mo-case${i === 0 ? " mo-case--wide" : ""}`}
-                  key={p.name}
-                >
-                  <span className="mo-case-stamp">
-                    CASE FILE {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="mo-case-tag">
-                    {p.name.toUpperCase()} / {p.role.toUpperCase()}
-                  </span>
-                  <h3>{p.name}</h3>
-                  <p>{p.body}</p>
-                  <div className="mo-case-foot">
-                    <span className="mo-case-tags">{p.stack.join(" · ")}</span>
-                    <a className="mo-link" href="#contact">
-                      Open a channel <Arrow />
-                    </a>
-                  </div>
-                </SpotlightCard>
-              ))}
+            <Reveal className="mo-switcher" delay={0.1}>
+              <div className="mo-switcher-nav" role="tablist" aria-label="Case files">
+                {projects.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    id={`resume-case-${item.id}`}
+                    aria-selected={item.id === activeCase.id}
+                    aria-controls="resume-case-panel"
+                    className={item.id === activeCase.id ? "is-active" : ""}
+                    onClick={() => setCaseId(item.id)}
+                  >
+                    <span>{item.no}</span>
+                    {item.name}
+                  </button>
+                ))}
+              </div>
+              <article
+                className="mo-case mo-case--wide"
+                role="tabpanel"
+                id="resume-case-panel"
+                aria-labelledby={`resume-case-${activeCase.id}`}
+              >
+                <span className="mo-case-stamp">CASE FILE {activeCase.no}</span>
+                <span className="mo-case-tag">{activeCase.tag}</span>
+                <h3>{activeCase.outcome}</h3>
+                <p className="mo-case-problem">{activeCase.problem}</p>
+                <p className="mo-case-chain">{activeCase.system}</p>
+                <div className="mo-case-foot">
+                  <span className="mo-case-tags">{activeCase.stack}</span>
+                  <a className="mo-link" href="#contact">
+                    Open a channel <Arrow />
+                  </a>
+                </div>
+              </article>
             </Reveal>
           </div>
         </section>
@@ -729,28 +614,17 @@ export default function MoinResume() {
               </p>
               <div className="mo-head-row">
                 <h2 className="mo-h2">
-                  Education &amp;
+                  Where to
                   <br />
-                  <em>open channels.</em>
+                  <em>reach me.</em>
                 </h2>
                 <p className="mo-lede">
-                  The formal record, and every direct way in.
+                  Bengaluru, remote-first, with overlap into US and EU hours.
                 </p>
               </div>
             </Reveal>
 
             <Reveal className="resume-file" delay={0.1}>
-              <div>
-                <span className="resume-subhead">Education</span>
-                <ul className="resume-edu">
-                  {education.map((e) => (
-                    <li key={e.title}>
-                      <span className="resume-edu-year">{e.year}</span>
-                      <span>{e.title}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
               <div>
                 <span className="resume-subhead">Direct</span>
                 <dl className="resume-meta">
@@ -767,11 +641,7 @@ export default function MoinResume() {
                   <div>
                     <dt>Elsewhere</dt>
                     <dd>
-                      <a
-                        href={CONTACT.linkedin}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
+                      <a href={CONTACT.linkedin} target="_blank" rel="noreferrer">
                         LinkedIn
                       </a>
                       {" · "}
@@ -788,14 +658,28 @@ export default function MoinResume() {
       </main>
 
       {/* ACT 06 — channel */}
-      <CinematicFooter id="contact" homeHref="/" />
+      <section className="mo-act mo-act--dark mo-channel" id="contact">
+        <div className="mo-wrap">
+          <p className="mo-kicker">
+            Channel <span className="mo-act-no">ACT 06</span>
+          </p>
+          <h2 className="mo-h2">
+            Open a <em>transmission.</em>
+          </h2>
+          <div className="mo-actions">
+            <a className="mo-btn mo-btn--solid" href={`mailto:${EMAIL}`}>
+              {EMAIL} <Arrow />
+            </a>
+            <Link className="mo-btn mo-btn--ghost" href="/">
+              Back to the site <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
       <CinematicAudioControl />
-      <MoinBuddy />
-      <MoinToon acts={ACTS} active={active} />
       <CustomCursor />
       <CommandPalette acts={ACTS} onNavigate={goTo} />
       <Terminal acts={ACTS} onNavigate={goTo} />
-      <WormholeTransit act={active} />
     </div>
   );
 }

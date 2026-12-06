@@ -8,6 +8,7 @@ import {
   useReducedMotion,
   useScroll,
 } from "framer-motion";
+import { CinematicAudioControl } from "@/components/audio/CinematicAudio";
 import { clientProjects } from "@/lib/projects";
 import { CommandPalette } from "@/components/reimagine/CommandPalette";
 import { Terminal } from "@/components/reimagine/Terminal";
@@ -521,6 +522,9 @@ export function ReimagineHome() {
                 <a className="mo-btn mo-btn--solid" href="#contact">
                   Open a transmission <Arrow />
                 </a>
+                <a className="mo-btn mo-btn--ghost" href="/resume">
+                  Open the resume <Arrow />
+                </a>
               </motion.div>
               <div className="mo-hero-stats">
                 <HeroStat
@@ -926,11 +930,11 @@ export function ReimagineHome() {
                   new stack.
                 </blockquote>
               </article>
-              <article className="mo-lattice-metric">
+              <article className="mo-lattice-metric mo-lattice-metric--gold">
                 <strong>20–50</strong>
                 <span>Engineers per cohort</span>
               </article>
-              <article className="mo-lattice-metric">
+              <article className="mo-lattice-metric mo-lattice-metric--blue">
                 <strong>14+</strong>
                 <span>Years in production</span>
               </article>
@@ -1055,8 +1059,8 @@ export function ReimagineHome() {
                   knowing to doing.
                 </p>
                 <div className="mo-actions">
-                  <a className="mo-btn mo-btn--solid" href={`mailto:${EMAIL}`}>
-                    Open a Channel <Arrow />
+                  <a className="mo-btn mo-btn--solid" href="/resume">
+                    Open the resume <Arrow />
                   </a>
                   <a className="mo-btn mo-btn--ghost" href="#work">
                     See the Work <Arrow />
@@ -1084,6 +1088,9 @@ export function ReimagineHome() {
             <a className="mo-btn mo-btn--solid" href={`mailto:${EMAIL}`}>
               {EMAIL} <Arrow />
             </a>
+            <a className="mo-btn mo-btn--ghost" href="/resume">
+              Open the resume <Arrow />
+            </a>
             <a
               className="mo-btn mo-btn--ghost"
               href="https://www.linkedin.com/in/mohammadmoin/"
@@ -1095,6 +1102,7 @@ export function ReimagineHome() {
           </div>
         </div>
       </section>
+      <CinematicAudioControl />
       <CustomCursor />
       <CommandPalette acts={ACTS} onNavigate={goTo} />
       <Terminal acts={ACTS} onNavigate={goTo} />

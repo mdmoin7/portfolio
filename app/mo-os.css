@@ -3278,10 +3278,55 @@
   padding: clamp(20px, 2.4vw, 28px);
 }
 
-.mo-act--gold .mo-lattice-thesis,
-.mo-act--gold .mo-lattice-metric,
-.mo-act--gold .mo-lattice-list {
-  background: rgba(255, 255, 255, 0.46);
+.mo-lattice--academy .mo-lattice-thesis,
+.mo-lattice--academy .mo-lattice-metric,
+.mo-lattice--academy .mo-lattice-list {
+  border-color: rgba(216, 180, 119, 0.35);
+  color: var(--c-text);
+}
+
+.mo-lattice--academy .mo-lattice-thesis {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(216, 180, 119, 0.18), transparent 42%),
+    #121826;
+}
+
+.mo-lattice--academy .mo-lattice-thesis p,
+.mo-lattice--academy .mo-lattice-list p {
+  color: var(--c-gold);
+}
+
+.mo-lattice--academy .mo-lattice-thesis blockquote {
+  color: var(--c-paper);
+}
+
+.mo-lattice--academy .mo-lattice-metric--gold {
+  background: var(--c-gold);
+  border-color: var(--c-gold);
+  color: #1a1208;
+}
+
+.mo-lattice--academy .mo-lattice-metric--gold span {
+  color: rgba(26, 18, 8, 0.72);
+}
+
+.mo-lattice--academy .mo-lattice-metric--blue {
+  background: var(--c-sig-deep);
+  border-color: var(--c-sig-deep);
+  color: #f7f9fc;
+}
+
+.mo-lattice--academy .mo-lattice-metric--blue span {
+  color: rgba(247, 249, 252, 0.78);
+}
+
+.mo-lattice--academy .mo-lattice-list {
+  background: #101722;
+}
+
+.mo-lattice--academy .mo-lattice-list li {
+  border-top-color: rgba(216, 180, 119, 0.28);
+  color: var(--c-text);
 }
 
 .mo-lattice-thesis {
