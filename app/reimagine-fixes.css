@@ -4910,3 +4910,104 @@ html.ask-moin-scroll-lock .ask-moin-body{
 @media(prefers-reduced-motion:reduce){
   .ask-moin-caret{animation:none}
 }
+
+/* Ask Moin — dialog fit.
+   One question per row, the composer stays inside the viewport, and the
+   launcher steps aside while the panel is open. */
+.ask-moin-scrim{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  border:0;
+  padding:0;
+  background:rgba(5, 8, 16, 0.62);
+  pointer-events:auto;
+  cursor:pointer;
+}
+.moin-buddy-portal{
+  right:16px!important;
+  bottom:16px!important;
+}
+.moin-buddy-portal .ask-moin-panel{
+  position:fixed!important;
+  right:20px!important;
+  bottom:20px!important;
+  top:auto!important;
+  left:auto!important;
+  z-index:1;
+  width:min(420px, calc(100vw - 40px))!important;
+  height:min(620px, calc(100dvh - 40px))!important;
+  max-height:calc(100dvh - 40px)!important;
+  pointer-events:auto;
+}
+.moin-buddy-portal .ask-moin-header{
+  height:auto!important;
+  min-height:64px!important;
+  max-height:none!important;
+  flex-basis:auto!important;
+}
+.moin-buddy-portal .ask-moin-brand{
+  min-width:0;
+}
+.moin-buddy-portal .ask-moin-brand .mono{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.moin-buddy-portal .ask-moin-starters{
+  grid-template-columns:1fr!important;
+}
+.moin-buddy-portal .ask-moin-starters button{
+  height:auto!important;
+  min-height:48px!important;
+  font-size:14px!important;
+  line-height:1.35!important;
+}
+.moin-buddy-portal .ask-moin-form input::placeholder{
+  color:#c5ccd8!important;
+  opacity:1!important;
+}
+.moin-buddy-portal .ask-moin-note{
+  font-size:11px!important;
+  letter-spacing:0.08em;
+}
+.moin-buddy-orb.is-open{
+  opacity:0!important;
+  pointer-events:none!important;
+}
+.ask-moin-skeleton{
+  background:#121826!important;
+  border-color:rgba(216, 180, 119, 0.28)!important;
+}
+.ask-moin-skeleton-line{
+  background:linear-gradient(90deg, #1c2638 20%, #2a354c 45%, #1c2638 70%)!important;
+  background-size:220% 100%!important;
+}
+@media(max-width:720px){
+  .moin-buddy-portal{
+    left:12px!important;
+    right:12px!important;
+    bottom:12px!important;
+    max-width:none!important;
+  }
+  .moin-buddy-portal .ask-moin-panel{
+    left:12px!important;
+    right:12px!important;
+    bottom:12px!important;
+    width:auto!important;
+    max-width:none!important;
+    height:min(720px, calc(100dvh - 76px))!important;
+    max-height:calc(100dvh - 76px)!important;
+  }
+  .moin-buddy-portal .ask-moin-hero-mascot,
+  .moin-buddy-portal .ask-moin-mascot{
+    width:64px!important;
+    height:60px!important;
+  }
+  .moin-buddy-portal .ask-moin-note{
+    font-size:10px!important;
+    letter-spacing:0.04em;
+    white-space:nowrap;
+  }
+}
+

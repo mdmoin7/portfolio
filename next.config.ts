@@ -1,10 +1,13 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
 const ContentSecurityPolicy = [
   "default-src 'self'",
-  // 'unsafe-inline' for scripts is required by Next.js App Router hydration;
-  // scripts are otherwise restricted to same-origin.
-  "script-src 'self' 'unsafe-inline'",
+  // 'unsafe-inline' is required by Next.js App Router hydration.
+  // 'unsafe-eval' is required only by React's development debugger.
+  // Production builds never call eval(), so it stays off the live policy.
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   // Styles are largely inline (styled attributes, CSS-in-JS from framer-motion).
   "style-src 'self' 'unsafe-inline'",
   // Portraits and icons are self-hosted; data: covers the film-grain SVG.

@@ -3196,6 +3196,280 @@
 /* The portal mascot shares the astronaut skin from reimagine-fixes.css —
    no per-part colour overrides needed. */
 
+/* --------------------------------------------- Proof lattice, case switcher */
+.reimagine.mo .mo-hero {
+  align-content: start;
+  padding-top: 36px;
+}
+
+.mo-stamp {
+  animation: none;
+}
+
+.mo-gate--still .mo-gate-halo,
+.mo-gate--still .mo-gate-disk,
+.mo-gate--still .mo-gate-photon,
+.mo-gate--still .mo-gate-arm,
+.mo-gate--still .mo-gate-radius,
+.mo-gate--still .mo-gate-token {
+  animation: none;
+}
+
+.mo-destinations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  margin: 22px 0 8px;
+  max-width: 420px;
+}
+
+.mo-destinations a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--c-text);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mo-destinations a span {
+  color: var(--c-gold);
+}
+
+.mo-destinations a:hover {
+  color: var(--c-gold);
+}
+
+.mo-clients {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 22px;
+  margin: 0;
+  padding: 14px 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mo-clients span {
+  opacity: 0.72;
+}
+
+.mo-lattice {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr;
+  gap: 14px;
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.mo-lattice-thesis,
+.mo-lattice-metric,
+.mo-lattice-list {
+  border: 1px solid var(--c-line-ink, rgba(22, 24, 29, 0.14));
+  background: #fbf9f4;
+  padding: clamp(20px, 2.4vw, 28px);
+}
+
+.mo-lattice--academy .mo-lattice-thesis,
+.mo-lattice--academy .mo-lattice-metric,
+.mo-lattice--academy .mo-lattice-list {
+  border-color: rgba(216, 180, 119, 0.35);
+  color: var(--c-text);
+}
+
+.mo-lattice--academy .mo-lattice-thesis {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(216, 180, 119, 0.18), transparent 42%),
+    #121826;
+}
+
+.mo-lattice--academy .mo-lattice-thesis p,
+.mo-lattice--academy .mo-lattice-list p {
+  color: var(--c-gold);
+}
+
+.mo-lattice--academy .mo-lattice-thesis blockquote {
+  color: var(--c-paper);
+}
+
+.mo-lattice--academy .mo-lattice-metric--gold {
+  background: var(--c-gold);
+  border-color: var(--c-gold);
+  color: #1a1208;
+}
+
+.mo-lattice--academy .mo-lattice-metric--gold span {
+  color: rgba(26, 18, 8, 0.72);
+}
+
+.mo-lattice--academy .mo-lattice-metric--blue {
+  background: var(--c-sig-deep);
+  border-color: var(--c-sig-deep);
+  color: #f7f9fc;
+}
+
+.mo-lattice--academy .mo-lattice-metric--blue span {
+  color: rgba(247, 249, 252, 0.78);
+}
+
+.mo-lattice--academy .mo-lattice-list {
+  background: #101722;
+}
+
+.mo-lattice--academy .mo-lattice-list li {
+  border-top-color: rgba(216, 180, 119, 0.28);
+  color: var(--c-text);
+}
+
+.mo-lattice-thesis {
+  grid-row: span 2;
+}
+
+.mo-lattice-thesis p,
+.mo-lattice-list p {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-muted-ink);
+}
+
+.mo-lattice-thesis blockquote {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.mo-lattice-metric strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.mo-lattice-metric span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-muted-ink);
+}
+
+.mo-lattice-list {
+  grid-column: 2 / -1;
+}
+
+.mo-lattice-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mo-lattice-list li {
+  padding: 8px 0;
+  border-top: 1px solid rgba(22, 24, 29, 0.1);
+  font-size: 15px;
+}
+
+.mo-switcher {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px;
+  margin-top: clamp(36px, 5vw, 56px);
+  align-items: stretch;
+}
+
+.mo-switcher-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mo-switcher-nav button {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 12px;
+  border: 1px solid var(--c-line-ink);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+}
+
+.mo-switcher-nav button span {
+  color: var(--c-muted-ink);
+}
+
+.mo-switcher-nav button.is-active {
+  background: var(--c-ink);
+  color: var(--c-paper);
+  border-color: var(--c-ink);
+}
+
+.mo-switcher-nav button.is-active span {
+  color: var(--c-gold);
+}
+
+.mo-switcher-nav button:focus-visible,
+.mo-destinations a:focus-visible,
+.mo-channel a:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 3px;
+}
+
+.mo-case-problem {
+  margin: 0 0 14px;
+  max-width: 62ch;
+  color: #c5ccd8;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.mo-channel {
+  padding-block: clamp(72px, 10vw, 120px);
+}
+
+.mo-channel .mo-lede {
+  max-width: 46ch;
+}
+
+@media (max-width: 860px) {
+  .mo-lattice,
+  .mo-switcher {
+    grid-template-columns: 1fr;
+  }
+
+  .mo-lattice-thesis,
+  .mo-lattice-list {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
 /* --------------------------------------------- 8. Reduced-motion safeguards */
 @media (prefers-reduced-motion: reduce) {
   .reimagine.mo::before {
