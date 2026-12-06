@@ -1,6 +1,7 @@
 "use client";
 import "./MoinResume.css";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   motion,
@@ -426,11 +427,13 @@ export default function MoinResume() {
               {...enter(reduce, heroBase + 0.2)}
             >
               <figure className="mo-frame">
-                <img
+                <Image
                   src="/assets/profile.webp"
                   alt="Mohammad Moin, software engineering consultant and corporate trainer"
                   width={680}
                   height={680}
+                  preload
+                  sizes="(max-width: 860px) 90vw, 350px"
                 />
                 <figcaption>
                   <span>Subject · Bengaluru</span>
