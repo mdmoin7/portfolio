@@ -3,25 +3,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import {
-  AnimatePresence,
   motion,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
 } from "framer-motion";
-import { CinematicAudioControl } from "@/components/audio/CinematicAudio";
-import { CinematicFooter } from "@/components/ui/motion-footer";
-import { MoinBuddy } from "@/components/reimagine/MoinBuddy";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { clientProjects } from "@/lib/projects";
 import { CommandPalette } from "@/components/reimagine/CommandPalette";
 import { Terminal } from "@/components/reimagine/Terminal";
 import { CustomCursor } from "@/components/reimagine/CustomCursor";
-import { WormholeTransit } from "@/components/reimagine/WormholeTransit";
-import {
-  useScramble,
-  useTypewriterCycle,
-} from "@/components/reimagine/useTypewriter";
+import { useTypewriterCycle } from "@/components/reimagine/useTypewriter";
 
 /* Self-hosted: the old mutable `@reimagine/v2` CDN ref silently re-pointed on
    every branch push. */
@@ -125,12 +116,52 @@ const STACK = [
   "AI / RAG",
 ] as const;
 
-const BOOT_LINES = [
-  { text: "MOIN.OS v3.0 — DEEP FIELD ONLINE" },
-  { text: "PRESSURIZING CABIN — LIFE SUPPORT", ok: true },
-  { text: "PLOTTING COURSE — 14+ YEARS IN SERVICE", ok: true },
-  { text: "CALIBRATING NAVIGATION — 350+ SESSIONS", ok: true },
-  { text: "ALL SYSTEMS NOMINAL — WELCOME ABOARD" },
+const DESTINATIONS = [
+  { href: "#capability", no: "01", label: "Practice" },
+  { href: "#work", no: "02", label: "Case files" },
+  { href: "#training", no: "03", label: "Academy" },
+  { href: "#contact", no: "04", label: "Channel" },
+] as const;
+
+const CLIENTS = ["IBM", "Amazon", "Walmart", "SAP", "Dell"] as const;
+
+const CASES = [
+  {
+    id: "aquatrack",
+    no: "01",
+    label: "AquaTrack",
+    tag: "Data → decisions",
+    problem:
+      "A residential society tracked readings, billing, and exceptions in separate tools.",
+    system: "Readings → analytics → billing → expenses → reporting → alerts",
+    outcome:
+      "One operational surface for consumption, billing, and day-to-day exceptions.",
+    stack: "React · TypeScript · Firebase",
+  },
+  {
+    id: "income",
+    no: "02",
+    label: "Income Tracker",
+    tag: "State → trust",
+    problem:
+      "Signed-in state expired without a clear refresh path, so the product felt unreliable.",
+    system: "Auth → token lifecycle → TTL → refresh → data",
+    outcome:
+      "A session model people can trust, with expiry and refresh treated as product behavior.",
+    stack: "React · TypeScript · Supabase",
+  },
+  {
+    id: "enterprise",
+    no: "03",
+    label: "Enterprise React",
+    tag: "Identity → experience",
+    problem:
+      "The same interface served every role, so permissions and tasks were hard to see.",
+    system: "User → auth → role-aware UX → React → Dataverse",
+    outcome:
+      "Role-aware screens that follow identity instead of hiding it behind one layout.",
+    stack: "React · Entra ID · MSAL · Dataverse",
+  },
 ] as const;
 
 /* --------------------------------------------------------------------------
@@ -138,8 +169,8 @@ const BOOT_LINES = [
    -------------------------------------------------------------------------- */
 function enter(reduce: boolean | null, delay: number) {
   return {
-    initial: reduce ? false : { opacity: 0, y: 28, filter: "blur(10px)" },
-    animate: reduce ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" },
+    initial: reduce ? false : { opacity: 0, y: 16 },
+    animate: reduce ? undefined : { opacity: 1, y: 0 },
     transition: {
       duration: 0.9,
       delay,
@@ -232,18 +263,12 @@ export function ReimagineHome() {
   const { scrollYProgress } = useScroll();
   const heroRef = useRef<HTMLElement | null>(null);
 
-  const [booted, setBooted] = useState(false);
   const [active, setActive] = useState<string>("thesis");
   const [station, setStation] = useState(0);
+  const [caseId, setCaseId] = useState<(typeof CASES)[number]["id"]>(CASES[0].id);
   const [pct, setPct] = useState(0);
   const [clock, setClock] = useState("--:--:--");
   const [today, setToday] = useState("");
-
-  /* Boot sequence — instant dismiss for reduced motion (CSS also hides it). */
-  useEffect(() => {
-    const t = globalThis.setTimeout(() => setBooted(true), reduce ? 0 : 1850);
-    return () => globalThis.clearTimeout(t);
-  }, [reduce]);
 
   /* Live clock in the status bar. */
   useEffect(() => {
@@ -342,44 +367,14 @@ export function ReimagineHome() {
   /* Hero role line cycles through the three practices. Module-level so the
      hook's dep identity is stable across the every-second clock re-render. */
   const roleCycle = useTypewriterCycle(ROLE_PHRASES, {
-    enabled: !reduce && booted,
+    enabled: !reduce,
   });
 
-  /* Status-bar crumb settles in with a terminal-style scramble. */
-  const crumbScramble = useScramble(
-    `ACT ${activeMeta.no} / ${activeMeta.label}`,
-    !reduce,
-  );
-
-  const heroBase = reduce ? 0 : 1.1;
+  const activeCase = CASES.find((item) => item.id === caseId) ?? CASES[0];
+  const heroBase = 0.05;
 
   return (
     <div className="reimagine mo">
-      {/* ---------------------------------------------------------------- */}
-      {/* Boot sequence                                                     */}
-      {/* ---------------------------------------------------------------- */}
-      <AnimatePresence>
-        {!booted && (
-          <motion.div
-            key="boot"
-            className="mo-boot"
-            aria-hidden="true"
-            exit={{ y: "-100%" }}
-            transition={{ duration: 0.7, ease: [0.83, 0, 0.17, 1] }}
-          >
-            {BOOT_LINES.map((line) => (
-              <p className="mo-boot-line" key={line.text}>
-                {line.text}
-                {"ok" in line && line.ok ? <b> ... OK</b> : null}
-              </p>
-            ))}
-            <div className="mo-boot-bar">
-              <i />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* ---------------------------------------------------------------- */}
       {/* Status bar                                                        */}
       {/* ---------------------------------------------------------------- */}
@@ -388,8 +383,8 @@ export function ReimagineHome() {
           MOIN<i>.OS</i>
           <small>v3.0</small>
         </a>
-        <p className="mo-crumb" aria-live="polite">
-          {crumbScramble}
+        <p className="mo-crumb">
+          ACT {activeMeta.no} / {activeMeta.label}
         </p>
         <div className="mo-status-right">
           <button
@@ -461,9 +456,8 @@ export function ReimagineHome() {
         {/* ACT 01 — title card                                              */}
         {/* ================================================================ */}
         <section className="mo-hero" id="thesis" ref={heroRef}>
-          {/* Wormhole gate — the hero's background. The stack orbits the
-              horizon and sinks in & out of the throat. */}
-          <div className="mo-gate" aria-hidden="true">
+          {/* Static field. The stack sits on the rim; it does not orbit. */}
+          <div className="mo-gate mo-gate--still" aria-hidden="true">
             <span className="mo-gate-halo" />
             <span className="mo-gate-disk" />
             <span className="mo-gate-disk mo-gate-disk--in" />
@@ -498,31 +492,34 @@ export function ReimagineHome() {
           <div className="mo-hero-inner">
             <div>
               <motion.p className="mo-slug" {...enter(reduce, heroBase)}>
-                <i>LOG ENTRY 001:</i> ACT 01 — TITLE SEQUENCE
+                Independent consultant · Corporate trainer
               </motion.p>
-              <motion.h1 className="mo-h1" {...enter(reduce, heroBase + 0.14)}>
+              <motion.h1 className="mo-h1" {...enter(reduce, heroBase + 0.08)}>
                 Mohammad Moin.
-                <em>Build People. Solve Problems. Innovate.</em>
               </motion.h1>
-              <motion.p className="mo-hero-role" {...enter(reduce, heroBase + 0.3)}>
-                INDEPENDENT <span className="mo-type">{roleCycle}</span>
-                <span className="mo-caret" aria-hidden="true" />
-                <br />& CORPORATE TECHNOLOGY TRAINER
+              <motion.p className="mo-hero-role" {...enter(reduce, heroBase + 0.16)}>
+                <span className="mo-type">{reduce ? ROLE_PHRASES[0] : roleCycle}</span>
+                {reduce ? null : <span className="mo-caret" aria-hidden="true" />}
               </motion.p>
-              <motion.p className="mo-hero-lede" {...enter(reduce, heroBase + 0.42)}>
-                I design and build modern software systems, advise engineering
-                teams, and develop production-ready capability through
-                practical, hands-on training.
+              <motion.p className="mo-hero-lede" {...enter(reduce, heroBase + 0.24)}>
+                I design production systems and train the teams who have to
+                keep shipping them.
               </motion.p>
-              <motion.div className="mo-actions" {...enter(reduce, heroBase + 0.56)}>
-                <a className="mo-btn mo-btn--solid" href={`mailto:${EMAIL}`}>
-                  Start a Transmission <Arrow />
-                </a>
-                <a className="mo-btn mo-btn--ghost" href="#index">
-                  Open the Index <span aria-hidden="true">↓</span>
-                </a>
-                <a className="mo-btn mo-btn--ghost" href="/resume">
-                  Open the Resume <span aria-hidden="true">→</span>
+              <motion.nav
+                className="mo-destinations"
+                aria-label="Start here"
+                {...enter(reduce, heroBase + 0.32)}
+              >
+                {DESTINATIONS.map((item) => (
+                  <a key={item.href} href={item.href}>
+                    <span>{item.no}</span>
+                    {item.label}
+                  </a>
+                ))}
+              </motion.nav>
+              <motion.div className="mo-actions" {...enter(reduce, heroBase + 0.4)}>
+                <a className="mo-btn mo-btn--solid" href="#contact">
+                  Open a transmission <Arrow />
                 </a>
               </motion.div>
               <div className="mo-hero-stats">
@@ -588,19 +585,13 @@ export function ReimagineHome() {
         {/* ================================================================ */}
         {/* Marquee band                                                     */}
         {/* ================================================================ */}
-        <div className="mo-band" aria-hidden="true">
-          <div className="mo-band-track">
-            <span>
-              BUILD PEOPLE <b>★</b> SOLVE PROBLEMS <b>★</b> INNOVATE{" "}
-              <b>★</b> CONSULT <b>★</b> TRAIN <b>★</b> SHIP{" "}
-              <b>★</b>
-            </span>
-            <span>
-              BUILD PEOPLE <b>★</b> SOLVE PROBLEMS <b>★</b> INNOVATE{" "}
-              <b>★</b> CONSULT <b>★</b> TRAIN <b>★</b> SHIP{" "}
-              <b>★</b>
-            </span>
-          </div>
+        <div className="mo-band">
+          <p className="mo-clients">
+            <span>Engineers trained at</span>
+            {CLIENTS.map((name) => (
+              <b key={name}>{name}</b>
+            ))}
+          </p>
         </div>
 
         {/* ================================================================ */}
@@ -660,98 +651,33 @@ export function ReimagineHome() {
               </div>
             </Reveal>
 
-            <Reveal className="mo-panes" delay={0.1}>
-              <SpotlightCard className="mo-pane">
-                <div className="mo-pane-bar">
-                  <span className="mo-win" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  PRACTICE-01.BUILD
-                  <span className="mo-pane-no">01</span>
-                </div>
-                <div className="mo-pane-body">
-                  <span className="mo-pane-idx">
-                    CONSULTING · DEVELOPMENT · ARCHITECTURE
-                  </span>
-                  <h3>Build the system.</h3>
-                  <p>
-                    Consulting, architecture and hands-on engineering for modern
-                    frontend, full-stack, enterprise and AI-enabled systems.
-                  </p>
-                  <div className="mo-tags">
-                    <span>React</span>
-                    <span>Angular</span>
-                    <span>TypeScript</span>
-                    <span>Node.js</span>
-                    <span>Azure</span>
-                    <span>Terraform</span>
-                    <span>AI / RAG</span>
-                  </div>
-                  <a className="mo-link" href="#work">
-                    Explore engineering work <Arrow />
-                  </a>
-                </div>
-              </SpotlightCard>
-
-              <SpotlightCard className="mo-pane">
-                <div className="mo-pane-bar">
-                  <span className="mo-win" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  PRACTICE-02.TEACH
-                  <span className="mo-pane-no">02</span>
-                </div>
-                <div className="mo-pane-body">
-                  <span className="mo-pane-idx">
-                    CORPORATE TECHNOLOGY TRAINING
-                  </span>
-                  <h3>Build the capability.</h3>
-                  <p>
-                    Role-based, practical programs that move engineers from
-                    foundations to applied production work and ownership.
-                  </p>
-                  <div className="mo-tags">
-                    <span>React</span>
-                    <span>Angular</span>
-                    <span>JavaScript</span>
-                    <span>TypeScript</span>
-                    <span>Node.js</span>
-                    <span>Azure</span>
-                    <span>Terraform</span>
-                    <span>AI</span>
-                  </div>
-                  <a className="mo-link" href="#training">
-                    Explore training <Arrow />
-                  </a>
-                </div>
-              </SpotlightCard>
-            </Reveal>
-
-            <Reveal className="mo-services" delay={0.16}>
-              <SpotlightCard className="mo-service">
-                <span className="card-icon" aria-hidden="true">
-                  ◌
-                </span>
-                <h3>AI / RAG Solutions</h3>
-                <p>Build intelligent systems with LLMs, embeddings and real data.</p>
-                <a className="mo-link" href="#insights">
-                  Explore AI <Arrow />
-                </a>
-              </SpotlightCard>
-              <SpotlightCard className="mo-service">
-                <span className="card-icon" aria-hidden="true">
-                  ▦
-                </span>
-                <h3>Real-world Projects</h3>
-                <p>From concept to production with measurable impact.</p>
+            <Reveal className="mo-lattice" delay={0.1}>
+              <article className="mo-lattice-thesis">
+                <p>From the field</p>
+                <blockquote>
+                  Build the system. Then build the people who can run it
+                  without you in the room.
+                </blockquote>
                 <a className="mo-link" href="#work">
-                  View projects <Arrow />
+                  See it in the case files <Arrow />
                 </a>
-              </SpotlightCard>
+              </article>
+              <article className="mo-lattice-metric">
+                <strong>15k+</strong>
+                <span>Engineers trained</span>
+              </article>
+              <article className="mo-lattice-metric">
+                <strong>350+</strong>
+                <span>Sessions delivered</span>
+              </article>
+              <article className="mo-lattice-list">
+                <p>What the practice does</p>
+                <ul>
+                  <li>Architecture and hands-on delivery</li>
+                  <li>Role-based corporate training</li>
+                  <li>AI / RAG systems tied to real data</li>
+                </ul>
+              </article>
             </Reveal>
           </div>
         </section>
@@ -869,66 +795,42 @@ export function ReimagineHome() {
               </div>
             </Reveal>
 
-            <Reveal className="mo-cases" delay={0.1}>
-              <SpotlightCard className="mo-case mo-case--wide">
-                <span className="mo-case-stamp">CASE FILE 01</span>
-                <span className="mo-case-tag">
-                  AQUATRACK / DATA → DECISIONS
-                </span>
-                <h3>Water consumption into an operational system.</h3>
-                <p className="mo-case-chain">
-                  Readings <b>→</b> analytics <b>→</b> billing <b>→</b>{" "}
-                  expenses <b>→</b> reporting <b>→</b> alerts
-                </p>
+            <Reveal className="mo-switcher" delay={0.1}>
+              <div className="mo-switcher-nav" role="tablist" aria-label="Case files">
+                {CASES.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    id={`case-tab-${item.id}`}
+                    aria-selected={item.id === activeCase.id}
+                    aria-controls="case-panel"
+                    className={item.id === activeCase.id ? "is-active" : ""}
+                    onClick={() => setCaseId(item.id)}
+                  >
+                    <span>{item.no}</span>
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <article
+                className="mo-case mo-case--wide"
+                role="tabpanel"
+                id="case-panel"
+                aria-labelledby={`case-tab-${activeCase.id}`}
+              >
+                <span className="mo-case-stamp">CASE FILE {activeCase.no}</span>
+                <span className="mo-case-tag">{activeCase.tag}</span>
+                <h3>{activeCase.outcome}</h3>
+                <p className="mo-case-problem">{activeCase.problem}</p>
+                <p className="mo-case-chain">{activeCase.system}</p>
                 <div className="mo-case-foot">
-                  <span className="mo-case-tags">
-                    React · TypeScript · Firebase · Analytics
-                  </span>
+                  <span className="mo-case-tags">{activeCase.stack}</span>
                   <a className="mo-link" href="#contact">
-                    Discuss the system <Arrow />
+                    Open this case <Arrow />
                   </a>
                 </div>
-              </SpotlightCard>
-
-              <SpotlightCard className="mo-case">
-                <span className="mo-case-stamp">CASE FILE 02</span>
-                <span className="mo-case-tag">
-                  INCOME TRACKER / STATE → TRUST
-                </span>
-                <h3>Authentication with lifecycle thinking.</h3>
-                <p className="mo-case-chain">
-                  Auth <b>→</b> token lifecycle <b>→</b> TTL <b>→</b>{" "}
-                  refresh <b>→</b> data
-                </p>
-                <div className="mo-case-foot">
-                  <span className="mo-case-tags">
-                    React · TypeScript · Supabase
-                  </span>
-                  <a className="mo-link" href="#contact">
-                    Discuss the system <Arrow />
-                  </a>
-                </div>
-              </SpotlightCard>
-
-              <SpotlightCard className="mo-case">
-                <span className="mo-case-stamp">CASE FILE 03</span>
-                <span className="mo-case-tag">
-                  ENTERPRISE REACT / IDENTITY → EXPERIENCE
-                </span>
-                <h3>Role-aware enterprise interfaces.</h3>
-                <p className="mo-case-chain">
-                  User <b>→</b> auth <b>→</b> role-aware UX <b>→</b> React{" "}
-                  <b>→</b> Dataverse
-                </p>
-                <div className="mo-case-foot">
-                  <span className="mo-case-tags">
-                    React · Entra ID · MSAL · Dataverse
-                  </span>
-                  <a className="mo-link" href="#contact">
-                    Discuss the system <Arrow />
-                  </a>
-                </div>
-              </SpotlightCard>
+              </article>
             </Reveal>
 
             <Reveal delay={0.18}>
@@ -1016,38 +918,30 @@ export function ReimagineHome() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.1}>
-              <div className="mo-steps">
-                {["ASSESS", "FOUNDATION", "APPLIED", "PRODUCTION", "OWNERSHIP"].map(
-                  (x, i) => (
-                    <span key={x} style={{ display: "contents" }}>
-                      {i > 0 && (
-                        <span className="mo-step-arrow" aria-hidden="true">
-                          →
-                        </span>
-                      )}
-                      <span className="mo-step">{x}</span>
-                    </span>
-                  ),
-                )}
-              </div>
-              <p className="mo-record">
-                <span>
-                  <b>15K+</b> ENGINEERS TRAINED
-                </span>
-                <span>
-                  <b>350+</b> SESSIONS DELIVERED
-                </span>
-                <span>
-                  <b>14+</b> YEARS IN PRODUCTION
-                </span>
-              </p>
-              <a
-                className="mo-btn mo-btn--solid"
-                href={`mailto:${EMAIL}?subject=Training%20engagement`}
-              >
-                Discuss a Training Program <Arrow />
-              </a>
+            <Reveal className="mo-lattice mo-lattice--academy" delay={0.1}>
+              <article className="mo-lattice-thesis">
+                <p>The measure</p>
+                <blockquote>
+                  Good training is the engineer who ships confidently in the
+                  new stack.
+                </blockquote>
+              </article>
+              <article className="mo-lattice-metric">
+                <strong>20–50</strong>
+                <span>Engineers per cohort</span>
+              </article>
+              <article className="mo-lattice-metric">
+                <strong>14+</strong>
+                <span>Years in production</span>
+              </article>
+              <article className="mo-lattice-list">
+                <p>Formats</p>
+                <ul>
+                  <li>1-day workshop</li>
+                  <li>3-day intensive</li>
+                  <li>Multi-week cohort, remote or onsite</li>
+                </ul>
+              </article>
             </Reveal>
           </div>
         </section>
@@ -1174,14 +1068,36 @@ export function ReimagineHome() {
         </section>
       </main>
 
-      {/* ACT 10 — channel */}
-      <CinematicFooter id="contact" />
-      <CinematicAudioControl />
-      <MoinBuddy />
+      <section className="mo-act mo-act--dark mo-channel" id="contact">
+        <div className="mo-wrap">
+          <p className="mo-kicker">
+            Channel <span className="mo-act-no">ACT 10</span>
+          </p>
+          <h2 className="mo-h2">
+            Open a <em>transmission.</em>
+          </h2>
+          <p className="mo-lede">
+            Consulting engagements and corporate training programs. Remote-first,
+            with overlap into US and EU hours.
+          </p>
+          <div className="mo-actions">
+            <a className="mo-btn mo-btn--solid" href={`mailto:${EMAIL}`}>
+              {EMAIL} <Arrow />
+            </a>
+            <a
+              className="mo-btn mo-btn--ghost"
+              href="https://www.linkedin.com/in/mohammadmoin/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn <Arrow />
+            </a>
+          </div>
+        </div>
+      </section>
       <CustomCursor />
       <CommandPalette acts={ACTS} onNavigate={goTo} />
       <Terminal acts={ACTS} onNavigate={goTo} />
-      <WormholeTransit act={active} />
     </div>
   );
 }
