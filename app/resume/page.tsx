@@ -118,6 +118,40 @@ const projects = [
   },
 ] as const;
 
+const skills = [
+  {
+    group: "Frontend",
+    items:
+      "React · Angular (standalone, signals, NgRx) · AngularJS · Vue · Next.js · React Native · TypeScript · JavaScript · HTML5 · CSS3 · Tailwind · Recharts",
+  },
+  {
+    group: "Backend",
+    items:
+      "Node.js · NestJS · Supabase · Firebase and Firestore · JWT authentication · REST APIs · .NET · PHP · Nodemailer · Python · FastAPI",
+  },
+  {
+    group: "Identity and enterprise",
+    items: "Microsoft Entra ID · MSAL · Dataverse · role-based access control",
+  },
+  {
+    group: "Cloud and DevOps",
+    items: "Azure · Terraform · GitHub Actions · Ansible · Nx monorepos · CI/CD · Vercel",
+  },
+  {
+    group: "AI",
+    items:
+      "LLM applications · RAG · embeddings · vector search · prompt engineering · multi-provider LLM routing",
+  },
+  {
+    group: "Quality",
+    items: "ESLint · Prettier · Git hooks · Jest · React Testing Library",
+  },
+  {
+    group: "Platforms and CMS",
+    items: "WordPress · WooCommerce · AEM (client delivery) · Android · Windows (UWP, .NET)",
+  },
+] as const;
+
 /* Section spy drives the rail dots, the status-bar act crumb, and the toon's
    per-act walkthrough narration. */
 const ACTS = [
@@ -134,26 +168,32 @@ const ACTS = [
     tour: "Fourteen-plus years in production: full stack engineering, end to end.",
   },
   {
-    id: "academy",
+    id: "stack",
     no: "03",
+    label: "STACK",
+    tour: "The tools he ships with, from the frontend through AI and delivery.",
+  },
+  {
+    id: "academy",
+    no: "04",
     label: "ACADEMY",
     tour: "He trains too — 15K+ engineers across 350+ enterprise sessions.",
   },
   {
     id: "work",
-    no: "04",
+    no: "05",
     label: "CASE FILES",
     tour: "Selected builds. AquaTrack, the email API, this site — shipped.",
   },
   {
     id: "file",
-    no: "05",
+    no: "06",
     label: "FILE",
     tour: "The formal record, plus every direct way to reach him.",
   },
   {
     id: "contact",
-    no: "06",
+    no: "07",
     label: "CHANNEL",
     tour: "That's the walkthrough. Open a channel whenever you're ready.",
   },
@@ -502,14 +542,43 @@ export default function MoinResume() {
           </div>
         </section>
 
+        <section className="mo-act mo-act--paper" id="stack">
+          <div className="mo-wrap">
+            <Reveal>
+              <p className="mo-kicker">
+                Stack <span className="mo-act-no">ACT 03</span>
+              </p>
+              <div className="mo-head-row">
+                <h2 className="mo-h2">
+                  The tools,
+                  <br />
+                  <em>as practiced.</em>
+                </h2>
+                <p className="mo-lede">
+                  What the production work and the training curricula are
+                  actually built with.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal className="cv-skills" delay={0.08}>
+              {skills.map((group) => (
+                <article key={group.group}>
+                  <h3>{group.group}</h3>
+                  <p>{group.items}</p>
+                </article>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+
         {/* ================================================================ */}
-        {/* ACT 03 — academy (what I teach)                                  */}
+        {/* ACT 04 — academy (what I teach)                                  */}
         {/* ================================================================ */}
         <section className="mo-act mo-act--gold" id="academy">
           <div className="mo-wrap">
             <Reveal>
               <p className="mo-kicker">
-                Academy <span className="mo-act-no">ACT 03</span>
+                Academy <span className="mo-act-no">ACT 04</span>
               </p>
               <div className="mo-head-row">
                 <h2 className="mo-h2">
@@ -561,7 +630,7 @@ export default function MoinResume() {
           <div className="mo-wrap">
             <Reveal>
               <p className="mo-kicker">
-                Case Files <span className="mo-act-no">ACT 04</span>
+                Case Files <span className="mo-act-no">ACT 05</span>
               </p>
               <div className="mo-head-row">
                 <h2 className="mo-h2">
@@ -622,7 +691,7 @@ export default function MoinResume() {
           <div className="mo-wrap">
             <Reveal>
               <p className="mo-kicker">
-                File <span className="mo-act-no">ACT 05</span>
+                File <span className="mo-act-no">ACT 06</span>
               </p>
               <div className="mo-head-row">
                 <h2 className="mo-h2">
@@ -673,7 +742,7 @@ export default function MoinResume() {
       <section className="mo-act mo-act--dark mo-channel" id="contact">
         <div className="mo-wrap">
           <p className="mo-kicker">
-            Channel <span className="mo-act-no">ACT 06</span>
+            Channel <span className="mo-act-no">ACT 07</span>
           </p>
           <h2 className="mo-h2">
             Open a <em>transmission.</em>

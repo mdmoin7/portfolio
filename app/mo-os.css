@@ -739,6 +739,24 @@
   line-height: 1.7;
 }
 
+.mo-hero-line {
+  max-width: 16ch;
+  margin: 22px 0 28px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--c-paper);
+}
+
+.mo-hero-line em {
+  display: block;
+  margin-top: 0.12em;
+  font-style: italic;
+  color: var(--c-gold);
+}
+
 .mo-actions {
   display: flex;
   flex-wrap: wrap;
@@ -3439,6 +3457,32 @@
 .mo-channel a:focus-visible {
   outline: 2px solid var(--c-gold);
   outline-offset: 3px;
+}
+
+.mo-case-still {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.mo-case-still li {
+  padding: 8px 12px;
+  border: 1px solid rgba(216, 180, 119, 0.45);
+  background: #121826;
+  color: var(--c-paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mo-case-still li + li::before {
+  content: "→ ";
+  color: var(--c-gold);
 }
 
 .mo-case-problem {
