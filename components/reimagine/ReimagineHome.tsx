@@ -80,7 +80,7 @@ const INDEX_ROWS = [
     num: "06",
     id: "insights",
     title: "Log",
-    desc: "AI / RAG · ARCHITECTURE · CLOUD",
+    desc: "TWO NOTES · THE BUILD · THE ROOM AFTER",
   },
   {
     num: "07",
@@ -503,9 +503,9 @@ export function ReimagineHome() {
                 <span className="mo-type">{reduce ? ROLE_PHRASES[0] : roleCycle}</span>
                 {reduce ? null : <span className="mo-caret" aria-hidden="true" />}
               </motion.p>
-              <motion.p className="mo-hero-lede" {...enter(reduce, heroBase + 0.24)}>
-                I design production systems and train the teams who have to
-                keep shipping them.
+              <motion.p className="mo-hero-line" {...enter(reduce, heroBase + 0.24)}>
+                I build the system.
+                <em>Then I leave a team that can run it.</em>
               </motion.p>
               <motion.nav
                 className="mo-destinations"
@@ -660,8 +660,7 @@ export function ReimagineHome() {
               <article className="mo-lattice-thesis">
                 <p>From the field</p>
                 <blockquote>
-                  Build the system. Then build the people who can run it
-                  without you in the room.
+                  I build the system. Then I leave a team that can run it.
                 </blockquote>
                 <a className="mo-link" href="#work">
                   See it in the case files <Arrow />
@@ -826,9 +825,13 @@ export function ReimagineHome() {
               >
                 <span className="mo-case-stamp">CASE FILE {activeCase.no}</span>
                 <span className="mo-case-tag">{activeCase.tag}</span>
+                <ol className="mo-case-still" aria-label={`${activeCase.label} system`}>
+                  {activeCase.system.split(" → ").map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
                 <h3>{activeCase.outcome}</h3>
                 <p className="mo-case-problem">{activeCase.problem}</p>
-                <p className="mo-case-chain">{activeCase.system}</p>
                 <div className="mo-case-foot">
                   <span className="mo-case-tags">{activeCase.stack}</span>
                   <a className="mo-link" href="#contact">
@@ -962,43 +965,35 @@ export function ReimagineHome() {
                   Log <span className="mo-act-no">ACT 08</span>
                 </p>
                 <h2 className="mo-h2">
-                  Experiment,
+                  Two notes
                   <br />
-                  then <em>make it useful.</em>
+                  from <em>the work.</em>
                 </h2>
                 <p className="mo-lede">
-                  AI / RAG · ENGINEERING · INFRASTRUCTURE — field notes from
-                  building and teaching.
+                  Not a topic list. One system that shipped, and the standard
+                  the training is held to.
                 </p>
               </Reveal>
               <Reveal className="mo-log-rows" delay={0.1}>
                 <div className="mo-log-row">
                   <span className="mo-log-idx">[ 01 ]</span>
                   <div>
-                    <strong>AI / RAG systems</strong>
+                    <strong>Keep the template. Generate the rest.</strong>
                     <p>
-                      LLM applications, embeddings, retrieval, vector search,
-                      and practical AI workflows.
+                      Routine proposals were assembled by hand. The email API
+                      keeps the fixed letter and only generates the sections
+                      that change.
                     </p>
                   </div>
                 </div>
                 <div className="mo-log-row">
                   <span className="mo-log-idx">[ 02 ]</span>
                   <div>
-                    <strong>Frontend architecture</strong>
+                    <strong>The cohort ends in the room after.</strong>
                     <p>
-                      React, Angular, state, micro frontends, and design
-                      systems.
-                    </p>
-                  </div>
-                </div>
-                <div className="mo-log-row">
-                  <span className="mo-log-idx">[ 03 ]</span>
-                  <div>
-                    <strong>Cloud / infrastructure</strong>
-                    <p>
-                      Azure, Terraform, CI/CD, and systems that can be
-                      operated.
+                      A session counts when the team ships in the new stack
+                      without the trainer present. That is the measure behind
+                      15k engineers and 350 sessions.
                     </p>
                   </div>
                 </div>

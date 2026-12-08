@@ -335,10 +335,10 @@ export function MoinBuddy() {
                   </div>
                   <div className="ask-moin-intro-copy">
                     <span className="ask-moin-kicker mono">COMMS // ASK MOIN</span>
-                    <h3 id="ask-moin-title">Curious about the mission?</h3>
+                    <h3 id="ask-moin-title">I build the system.</h3>
                     <p>
-                      Ask me anything about Mohammad&apos;s experience,
-                      engineering, consulting, training, or projects.
+                      Then I leave a team that can run it. Ask about the work,
+                      the training, or how to start.
                     </p>
                   </div>
                   <div className="ask-moin-starters">
