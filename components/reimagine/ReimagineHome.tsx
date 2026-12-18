@@ -550,10 +550,7 @@ export function ReimagineHome() {
               </div>
             </div>
 
-            <motion.div
-              className="mo-portrait"
-              {...enter(reduce, heroBase + 0.5)}
-            >
+            <div className="mo-portrait mo-portrait--entrance">
               <span className="mo-stamp">14+ YEARS · IN PRODUCTION</span>
               <figure className="mo-frame">
                 <Image
@@ -561,7 +558,8 @@ export function ReimagineHome() {
                   alt="Portrait of Mohammad Moin"
                   width={380}
                   height={437}
-                  priority
+                  preload
+                  unoptimized
                   sizes="(max-width: 1024px) 340px, 350px"
                 />
                 <figcaption>
@@ -571,7 +569,7 @@ export function ReimagineHome() {
                   <span>CONSULT — BUILD — TRAIN</span>
                 </figcaption>
               </figure>
-            </motion.div>
+            </div>
           </div>
 
           <motion.div
