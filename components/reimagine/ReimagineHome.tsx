@@ -496,9 +496,7 @@ export function ReimagineHome() {
               <motion.p className="mo-slug" {...enter(reduce, heroBase)}>
                 Independent consultant · Corporate trainer
               </motion.p>
-              <motion.h1 className="mo-h1" {...enter(reduce, heroBase + 0.08)}>
-                Mohammad Moin.
-              </motion.h1>
+              <h1 className="mo-h1">Mohammad Moin.</h1>
               <motion.p className="mo-hero-role" {...enter(reduce, heroBase + 0.16)}>
                 <span className="mo-type">{reduce ? ROLE_PHRASES[0] : roleCycle}</span>
                 {reduce ? null : <span className="mo-caret" aria-hidden="true" />}
