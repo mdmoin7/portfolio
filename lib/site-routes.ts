@@ -9,7 +9,7 @@ export function sitePath(path = ""): string {
 }
 
 export function getPublicSitePaths(): string[] {
-  const staticPaths = ["", "about", "training", "consulting", "contact", "resume"];
+  const staticPaths = ["", "about", "training", "consulting", "resume"];
   const engineeringPaths = getAllEngineeringSlugs().map(
     (slug) => `engineering/${slug}`,
   );
