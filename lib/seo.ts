@@ -4,7 +4,7 @@ export const SITE_URL = (
 
 /* Self-hosted 680×680 profile image used by Person structured data. */
 export const PROFILE_IMAGE = "/assets/profile.webp";
-export const SOCIAL_IMAGE = "/opengraph-image";
+export const SOCIAL_IMAGE = "/og";
 
 export const siteMetadata = {
   title:
