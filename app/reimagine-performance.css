@@ -161,3 +161,37 @@ html.lenis.lenis-smooth {
 .reimagine .three-d-system canvas {
   contain: strict;
 }
+
+
+/* The portrait is the mobile hero's LCP image. Keep it visible in the
+   server-rendered frame; animate it only on desktop after the first paint. */
+@keyframes mo-portrait-enter {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.mo-portrait--entrance {
+  animation: mo-portrait-enter .9s cubic-bezier(.16, 1, .3, 1) .55s both;
+}
+
+@media (max-width: 1024px) {
+  .mo-portrait--entrance {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  /* Avoid an expensive backdrop-filter pass around the above-the-fold image. */
+  .mo-frame {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-portrait--entrance {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
