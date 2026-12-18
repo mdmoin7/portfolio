@@ -1,14 +1,15 @@
 import { getAllEngineeringSlugs } from "@/lib/subpages/engineering";
 import { SITE_URL } from "@/lib/seo";
 
-/** Build a canonical URL with trailing slash (matches vercel.json). */
+/** Return the single preferred, slashless URL used by Vercel and canonicals. */
 export function sitePath(path = ""): string {
-  if (!path) return `${SITE_URL}/`;
-  return `${SITE_URL}/${path.replace(/^\/|\/$/g, "")}/`;
+  const baseUrl = SITE_URL.replace(/\/+$/, "");
+  const normalizedPath = path.replace(/^\/+|\/+$/g, "");
+  return normalizedPath ? `${baseUrl}/${normalizedPath}` : baseUrl;
 }
 
 export function getPublicSitePaths(): string[] {
-  const staticPaths = ["", "about", "training", "consulting", "contact"];
+  const staticPaths = ["", "about", "training", "consulting", "contact", "resume"];
   const engineeringPaths = getAllEngineeringSlugs().map(
     (slug) => `engineering/${slug}`,
   );
