@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   description,
   authors: [{ name: "Mohammad Moin" }],
   alternates: { canonical },
+  robots: { index: false, follow: true },
   openGraph: {
     type: "profile",
     title,
