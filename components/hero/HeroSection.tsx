@@ -21,7 +21,7 @@ function CountUp({ value, suffix = "", play }: { value: number; suffix?: string;
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const reducedMotion = useReducedMotion();
-  const [display, setDisplay] = useState(reducedMotion ? value : 0);
+  const [display, setDisplay] = useState(value);
   const shouldRun = play && (inView || reducedMotion);
 
   useEffect(() => {
@@ -30,6 +30,7 @@ function CountUp({ value, suffix = "", play }: { value: number; suffix?: string;
       const frame = requestAnimationFrame(() => setDisplay(value));
       return () => cancelAnimationFrame(frame);
     }
+    setDisplay(0);
     let frame = 0;
     const start = performance.now();
     const tick = (now: number) => {
