@@ -1,32 +1,35 @@
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://mohammadmoin.vercel.app";
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://mohammadmoin.vercel.app"
+).replace(/\/+$/, "");
 
-/* Self-hosted copy of the same 680×680 webp that previously lived only on
-   jsDelivr; resolves against metadataBase for OG/Twitter images. */
+/* Self-hosted 680×680 profile image used by Person structured data. */
 export const PROFILE_IMAGE = "/assets/profile.webp";
+export const SOCIAL_IMAGE = "/opengraph-image";
 
 export const siteMetadata = {
   title:
-    "Mohammad Moin | Independent Software Engineering Consultant & Corporate Technology Trainer",
+    "Mohammad Moin | Software Engineering Consultant & Corporate Technology Trainer",
   description:
-    "Mohammad Moin is an independent software engineering consultant and corporate technology trainer in Bengaluru, India. He helps organizations turn technology into capability through frontend architecture, enterprise engineering, practical training, and AI/RAG systems.",
+    "Mohammad Moin is an independent software engineering consultant and corporate technology trainer in Bengaluru, India. He helps organizations build maintainable web and mobile products, modernize frontend architecture, and develop engineering capability through practical corporate training.",
   keywords: [
     "Mohammad Moin",
     "Mohammad Moin software engineer",
     "Mohammad Moin consultant",
+    "Mohammad Moin corporate trainer",
     "software engineering consultant Bengaluru",
-    "independent software engineering consultant",
-    "corporate technology trainer",
+    "freelance software consultant India",
+    "corporate technology trainer India",
     "frontend architecture consultant",
     "React consultant",
     "Angular consultant",
     "React Native consultant",
     "TypeScript consultant",
     "Node.js consultant",
-    "Azure Terraform consultant",
-    "AI RAG consultant",
-    "RAG systems",
     "enterprise application architecture",
+    "engineering team training",
+    "Angular corporate training",
+    "React corporate training",
+    "Node.js corporate training",
   ],
 };
 
@@ -45,8 +48,7 @@ export const personSchema = {
     "https://www.linkedin.com/in/mohammadmoin/",
   ],
   jobTitle: "Independent Software Engineering Consultant & Corporate Technology Trainer",
-  description:
-    "Mohammad Moin is an independent software engineering consultant and corporate technology trainer who combines production engineering, enterprise application architecture, practical engineering training, and AI/RAG systems.",
+  description: siteMetadata.description,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Bengaluru",
@@ -85,8 +87,8 @@ export const personSchema = {
 export const profilePageSchema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  "@id": `${SITE_URL}/about/#profile`,
-  url: `${SITE_URL}/about/`,
+  "@id": `${SITE_URL}/about#profile`,
+  url: `${SITE_URL}/about`,
   name: "About Mohammad Moin",
   description:
     "Professional profile of Mohammad Moin, an independent software engineering consultant and corporate technology trainer.",
@@ -105,7 +107,6 @@ export const websiteSchema = {
 export function getJsonLd() {
   return [
     { "@context": "https://schema.org", ...personSchema },
-    profilePageSchema,
     { "@context": "https://schema.org", ...websiteSchema },
   ];
 }
