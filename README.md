@@ -96,6 +96,16 @@ Live URL: [https://mohammadmoin.vercel.app/googleb3a4c134ed2bd9fd.html](https://
 
 Optional later: add a custom domain in Vercel and create a **Domain** property in Search Console for stronger branding in search results.
 
+## SEO implementation
+
+- The canonical host is `https://mohammadmoin.vercel.app`; route canonicals and sitemap URLs are slashless to match `trailingSlash: false` in Vercel.
+- `/sitemap.xml` lists the homepage, About, Training, Consulting, Resume and engineering detail pages. The contact-card utility is intentionally noindexed and omitted from the sitemap.
+- Sitemap entries omit `lastmod` until reliable per-page content modification dates are maintained.
+- `/robots.txt` allows crawling and advertises the sitemap.
+- Person and WebSite JSON-LD are global; ProfilePage JSON-LD is limited to About.
+- Resume metadata is defined in its server layout. The `/og` route generates a 1200×630 social preview image.
+- Homepage proof metrics are rendered with their real values in the initial HTML; the count-up animation is progressive enhancement.
+
 ## Deployment
 
 Production deploys from **`vercel-deploy`** to [mohammadmoin.vercel.app](https://mohammadmoin.vercel.app) via **Vercel Git integration**. Pushes to that branch trigger a production build (`next build`). Deploys from `main` are disabled in `vercel.json`.

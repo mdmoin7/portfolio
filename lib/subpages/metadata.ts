@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { PROFILE_IMAGE, SITE_URL } from "@/lib/seo";
+import { SOCIAL_IMAGE } from "@/lib/seo";
+import { sitePath } from "@/lib/site-routes";
 import type { SubpageContent } from "./types";
 
 export function buildSubpageMetadata(page: SubpageContent): Metadata {
-  const url = `${SITE_URL}${page.path}`;
+  const url = sitePath(page.path);
 
   return {
     title: page.metadata.title,
@@ -16,13 +17,13 @@ export function buildSubpageMetadata(page: SubpageContent): Metadata {
       description: page.metadata.description,
       url,
       siteName: "Mohammad Moin",
-      images: [{ url: PROFILE_IMAGE, width: 164, height: 164, alt: "Mohammad Moin" }],
+      images: [{ url: SOCIAL_IMAGE, width: 1200, height: 630, alt: "Mohammad Moin — Software Engineering Consultant & Corporate Technology Trainer" }],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: page.metadata.title,
       description: page.metadata.description,
-      images: [PROFILE_IMAGE],
+      images: [SOCIAL_IMAGE],
     },
   };
 }
