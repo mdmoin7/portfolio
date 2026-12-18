@@ -41,7 +41,7 @@ export const personSchema = {
   name: "Mohammad Moin",
   alternateName: "Moin",
   url: SITE_URL,
-  image: PROFILE_IMAGE,
+  image: `${SITE_URL}${PROFILE_IMAGE}`,
   email: "mailto:mohammadmoin.tech@gmail.com",
   sameAs: [
     "https://github.com/mdmoin7",
